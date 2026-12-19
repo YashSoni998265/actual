@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22.18
+          node-version: 24.22.1
       # The dependencies, kept between runs: with the same lockfile and install command the install finds them in place.
       - name: Cache the dependencies
         uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
@@ -38,7 +38,7 @@ jobs:
             .yarn/install-state.gz
             node_modules
             packages/*/node_modules
-          key: graveyard-deps-${{ runner.os }}-node22.18-bda007cfa45b-${{ hashFiles('yarn.lock') }}
+          key: graveyard-deps-${{ runner.os }}-node24.22.1-bda007cfa45b-${{ hashFiles('yarn.lock') }}
       - name: Install
         working-directory: packages/loot-core
         run: "corepack yarn workspaces focus @actual-app/core"
