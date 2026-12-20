@@ -503,7 +503,7 @@ async function importPayeeLocations(
     const latitude = Number.parseFloat(location.latitude);
     const longitude = Number.parseFloat(location.longitude);
 
-    if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
+    if ([latitude, longitude].includes(Number.NaN)) {
       logger.log(
         `Skipping location with invalid coordinates for payee ${actualPayeeId}: lat=${location.latitude}, lng=${location.longitude}`,
       );
