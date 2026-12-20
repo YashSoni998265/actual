@@ -500,10 +500,10 @@ async function importPayeeLocations(
     }
 
     // Validate latitude/longitude before attempting import
-    const latitude = parseFloat(location.latitude);
-    const longitude = parseFloat(location.longitude);
+    const latitude = Number.parseFloat(location.latitude);
+    const longitude = Number.parseFloat(location.longitude);
 
-    if (isNaN(latitude) || isNaN(longitude)) {
+    if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
       logger.log(
         `Skipping location with invalid coordinates for payee ${actualPayeeId}: lat=${location.latitude}, lng=${location.longitude}`,
       );
