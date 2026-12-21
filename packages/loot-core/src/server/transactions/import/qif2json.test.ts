@@ -79,6 +79,36 @@ describe('qif2json', () => {
     );
   });
 
+  test('parses split lines into divisions with numeric amounts', () => {
+    const qif = [
+      '!Type:Bank',
+      'D01/02/2026',
+      'T-30.50',
+      'SFood:Groceries',
+      'EWeekly shop',
+      '$-20.25',
+      'SFun',
+      '$-10.25',
+      '^',
+    ].join('\n');
+
+    expect(qif2json(qif).transactions).toEqual([
+      {
+        date: '01/02/2026',
+        amount: '-30.50',
+        division: [
+          {
+            category: 'Food',
+            subcategory: 'Groceries',
+            description: 'Weekly shop',
+            amount: -20.25,
+          },
+          { category: 'Fun', amount: -10.25 },
+        ],
+      },
+    ]);
+  });
+
   test('rejects an empty file as not a QIF file', () => {
     expect(() => qif2json('')).toThrow(
       'File does not appear to be a valid qif file',
