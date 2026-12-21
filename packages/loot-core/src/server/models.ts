@@ -44,7 +44,7 @@ export function toDateRepr(str: string) {
     throw new Error('toDateRepr not passed a string: ' + str);
   }
 
-  return parseInt(str.replace(/-/g, ''));
+  return Number.parseInt(str.replace(/-/g, ''));
 }
 
 export function fromDateRepr(number: number) {
