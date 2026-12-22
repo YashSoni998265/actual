@@ -17,6 +17,16 @@ import {
 beforeEach(global.emptyDatabase(true));
 
 describe('Migrations', () => {
+  test('getMigrationId reads the leading digits of a migration name', () => {
+    expect(getMigrationId('1632571489012_remove_cache.js')).toBe(1632571489012);
+    expect(getMigrationId('1688749527273_filters.sql')).toBe(1688749527273);
+  });
+
+  test('getMigrationId rejects names that do not start with digits', () => {
+    expect(() => getMigrationId('migration_123.sql')).toThrow();
+    expect(() => getMigrationId('x1632571489012_remove_cache.js')).toThrow();
+  });
+
   test('gets the latest migrations', async () => {
     const applied = await getAppliedMigrations(db.getDatabase());
     const available = await getMigrationList(

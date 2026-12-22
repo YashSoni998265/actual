@@ -40,7 +40,7 @@ export function getMigrationsDir(): string {
 }
 
 export function getMigrationId(name: string): number {
-  return parseInt(name.match(/^(\d)+/)[0]);
+  return Number.parseInt(name.match(/^(\d)+/)[0]);
 }
 
 export function getUpMigration(id, names) {
