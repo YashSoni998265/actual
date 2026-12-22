@@ -152,7 +152,7 @@ export async function reseedSumAmounts(months: string[]): Promise<string[]> {
   const seededCells: string[] = [];
   for (const month of months) {
     const sheetName = monthUtils.sheetForMonth(month);
-    const dbMonth = parseInt(month.replace('-', ''));
+    const dbMonth = Number.parseInt(month.replace('-', ''));
 
     for (const cat of categories) {
       const name = resolveName(sheetName, `sum-amount-${cat.id}`);
@@ -410,7 +410,7 @@ export async function createBudget(months) {
     const { start, end } = monthUtils.bounds(month);
     const sheetName = monthUtils.sheetForMonth(month);
     const prevSheetName = monthUtils.sheetForMonth(prevMonth);
-    const dbMonth = parseInt(month.replace('-', ''));
+    const dbMonth = Number.parseInt(month.replace('-', ''));
 
     categories.forEach(cat => {
       // Seed the spend total before creating the dynamic cell so the cell
