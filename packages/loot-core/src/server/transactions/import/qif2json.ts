@@ -97,7 +97,7 @@ export function qif2json(qif: string, options: { dateFormat?: string } = {}) {
         division.description = line.substring(1);
         break;
       case '$':
-        division.amount = parseFloat(line.substring(1));
+        division.amount = Number.parseFloat(line.substring(1));
         if (!(transaction.division instanceof Array)) {
           transaction.division = [];
         }
