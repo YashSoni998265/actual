@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getValidOps, isValidOp } from './rules';
+import { getValidOps, isValidOp, unparse } from './rules';
 
 describe('rules', () => {
   describe('isValidOp', () => {
@@ -63,6 +63,36 @@ describe('rules', () => {
       expect(validOps).not.toContain('onBudget');
       expect(validOps).not.toContain('offBudget');
       expect(isValidOp('account_group', 'onBudget')).toBe(false);
+    });
+  });
+
+  describe('unparse', () => {
+    it('should convert a fixed-percent split amount value to a number', () => {
+      const result = unparse({
+        op: 'set-split-amount',
+        field: null,
+        value: '25.5',
+        options: { method: 'fixed-percent', splitIndex: 1 },
+      });
+
+      expect(result.value).toBe(25.5);
+      expect(result).toEqual({
+        op: 'set-split-amount',
+        field: null,
+        value: 25.5,
+        options: { method: 'fixed-percent', splitIndex: 1 },
+      });
+    });
+
+    it('should keep an empty fixed-percent split amount value as is', () => {
+      const result = unparse({
+        op: 'set-split-amount',
+        field: null,
+        value: '',
+        options: { method: 'fixed-percent', splitIndex: 1 },
+      });
+
+      expect(result.value).toBe('');
     });
   });
 });

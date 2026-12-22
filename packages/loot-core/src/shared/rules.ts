@@ -197,7 +197,7 @@ export function unparse({ error: _error, inputKey: _inputKey, ...item }) {
     if (item.options.method === 'fixed-percent') {
       return {
         ...item,
-        value: item.value && parseFloat(item.value),
+        value: item.value && Number.parseFloat(item.value),
       };
     }
     return item;
