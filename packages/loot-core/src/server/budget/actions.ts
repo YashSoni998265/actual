@@ -60,7 +60,7 @@ export function isTrackingBudget(): boolean {
 }
 
 function dbMonth(month: string): number {
-  return parseInt(month.replace('-', ''));
+  return Number.parseInt(month.replace('-', ''));
 }
 
 function monthFromDbMonth(month: number): string {
@@ -817,7 +817,7 @@ export async function copyUntilYearEnd({
   const { createdMonths } = sheet.get().meta();
   const futureMonths = [...(createdMonths as Set<string>)]
     .filter(m => m > month && m <= yearEnd)
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 
   await batchMessages(async () => {
     for (const futureMonth of futureMonths) {
